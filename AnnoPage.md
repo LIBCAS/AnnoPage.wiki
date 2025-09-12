@@ -1,0 +1,32 @@
+# AnnoPage
+
+## Processing images
+
+1. Download model and configuration file.
+2. Extract the downloaded ZIP file.
+3. Enter your OPENAI API KEY to config.ini (line 17) or to a text file named `api_key.ini`. If you don't want to run image captioning via OPENAI/ChatGPT, you can comment out this section in the config.ini. You can also comment out the section regarding creating embeddings using CLIP.
+4. Run:
+```bash
+python user_scripts/parse_folder.py \
+  --config=config.ini \
+  --input-image-path=/path/to/dir/with/images \
+  --output-xml-path=/path/to/dir/with/page_xmls \ 
+  --output-alto-path=/path/to/dir/with/alto_xmls \
+  --output-render-path=/path/to/dir/with/renders \
+  --output-embeddings-path=/path/to/dir/with/embeddings \
+  --jsonlines
+```
+
+## Embedding images
+
+1. Do steps 1. and 2. from the previous section.
+2. Run:
+```bash
+python user_scripts/embed_images.py \
+  --image=/path/to/image.jpg \
+  --page-xml=/path/to/page.xml \
+  --output=/path/to/output.jsonl \
+  --precision=6 \
+  --device=cuda \
+  --jsonlines \
+```

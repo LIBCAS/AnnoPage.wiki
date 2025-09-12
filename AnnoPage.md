@@ -1,8 +1,6 @@
-# AnnoPage
-
 ## Processing images
 
-1. Download model and configuration file.
+1. Download [model and configuration file](https://nextcloud.fit.vutbr.cz/s/X86njDqMAbd7ero).
 2. Extract the downloaded ZIP file.
 3. Enter your OPENAI API KEY to config.ini (line 17) or to a text file named `api_key.ini`. If you don't want to run image captioning via OPENAI/ChatGPT, you can comment out this section in the config.ini. You can also comment out the section regarding creating embeddings using CLIP.
 4. Run:

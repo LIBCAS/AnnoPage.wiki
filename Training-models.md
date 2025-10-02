@@ -3,7 +3,8 @@ If you want to train a detector to your own data, you need to first prepare a da
 
 ## Dataset
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+To train a YOLO model, you need a dataset with a particular structure.
+
 
 ## Train YOLO detector
 

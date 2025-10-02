@@ -7,7 +7,7 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 
 ## Train YOLO detector
 
-Training is performed using the [Ultralytics](https://www.ultralytics.com/) package ( [GitHub](https://github.com/ultralytics) | [pip](https://pypi.org/project/ultralytics/) | [documentation](https://docs.ultralytics.com/) ).
+Training is performed using the [Ultralytics](https://www.ultralytics.com/) package ([GitHub](https://github.com/ultralytics), [pip](https://pypi.org/project/ultralytics/), [documentation](https://docs.ultralytics.com/)).
 To install the package in python environment, run `pip install ultralytics`.
 You can then train a model in two ways: using command line interface or using a python script.
 

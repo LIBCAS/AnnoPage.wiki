@@ -24,7 +24,7 @@ Options for training parameters are described below.
 
 ### Python
 
-If you want to train a model using python, the script shoudl contain:
+If you want to train a model using python, the script should contain:
 
 ```python
 from ultralytics import YOLO

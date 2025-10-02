@@ -20,7 +20,7 @@ yolo detect train data=/path/to/dataset.yaml model=yolov11n epochs=100 imgsz=640
 ```
 
 Using this line, the `YOLO11n` model is trained for 100 epochs on images with a resolution of `640x640` pixels.
-The options for training parameters are described later.
+Options for training parameters are described below.
 
 ### Python
 
@@ -34,7 +34,7 @@ model.train(data="/path/to/dataset.yaml", epochs=100, imgsz=640)
 ```
 
 Here, the training parameters are the same as described in the previous Command Line section.
-Description of options for training parameters is below.
+Options for training parameters are described below.
 
 ### Training parameters
 

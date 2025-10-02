@@ -9,14 +9,18 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 
 Training is performed using the [Ultralytics](https://github.com/ultralytics/ultralytics) package.
 To install the package in python environment run `pip install ultralytics`.
-You can train a model in two ways: using command line interface or using python script.
+You can then train a model in two ways: using command line interface or using a python script.
 
 ### Command Line
 
-T
+To train a model from the command line, run:
+
 ```bash
 yolo detect train data=dataset.yaml model=yolov11n.pt epochs=100 imgsz=640
 ```
+
+Using this line, the `YOLO11n` model is trained for 100 epochs on images with a resolution of `640x640` pixels.
+The options for training parameters are described later.
 
 ### Python
 

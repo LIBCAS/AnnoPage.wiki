@@ -38,4 +38,12 @@ Options for training parameters are described below.
 
 ### Training parameters
 
+
+### Training outputs and evaluation
+
+During training, the model is evaluated on the training set and the validation set after each epoch.
+When the model is evaluated after an epoch, several metrics are reported, mainly mAP50, mAP50-95, precision, and recall.
+
+
+
 ### Inference with custom models

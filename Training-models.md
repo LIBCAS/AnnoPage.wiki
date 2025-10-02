@@ -7,13 +7,13 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 
 ## Train YOLO detector
 
-Training is performed using the [Ultralytics](https://github.com/ultralytics/ultralytics) package.
-To install the package in python environment run `pip install ultralytics`.
+Training is performed using the Ultralytics package ([GitHub](https://github.com/ultralytics) | [pip](https://pypi.org/project/ultralytics/) | [docs](https://docs.ultralytics.com/)).
+To install the package in python environment, run `pip install ultralytics`.
 You can then train a model in two ways: using command line interface or using a python script.
 
 ### Command Line
 
-To train a model from the command line, run:
+To train a YOLO model from the command line, run:
 
 ```bash
 yolo detect train data=dataset.yaml model=yolov11n.pt epochs=100 imgsz=640
@@ -24,6 +24,13 @@ The options for training parameters are described later.
 
 ### Python
 
+If you want to train a model using python, the script shoudl contain:
+
+```python
+from ultralytics import YOLO
+
+model = YOLO("yolo11m")
+model.train()
 
 ### Training parameters
 

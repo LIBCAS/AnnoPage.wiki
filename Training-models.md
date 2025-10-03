@@ -47,5 +47,5 @@ After the training, this directory also contains various graphs and confusion ma
 ### Inference with custom models
 To use the trained model within AnnoPage, it is necessary to edit configuration file (`config.ini`).
 In the relevant section, you need to specify path to a checkpoint - typically, the best checkpoint is in the directory-with-outputs/weights/best.pt - and confidence threshold.
-The confidence threshold can be taken from from the F1-Confidence curve (`F1_curve.png`), where it says in the legend "all classes X at T" where T is the best confidence threshold.
+The confidence threshold can be taken from from the F1-Confidence curve (`F1_curve.png`), where it says in the legend "`all classes X at T`" where `T` is the best confidence threshold.
 

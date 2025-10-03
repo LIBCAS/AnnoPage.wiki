@@ -98,7 +98,7 @@ After training, a results directory (e.g., runs/detect/trainX/) is created conta
 * **results.csv** – training log with metrics per epoch
 * **confusion_matrix.png** – confusion matrix visualization
 * **PR_curve.png** – precision–recall curve
-* **F1_curve.png** – F1-confidence curve
+* **F1_curve.png** – F1–confidence curve
 
 ### Inference with custom models
 To use a trained model in AnnoPage, it is necessary to edit configuration file and set:

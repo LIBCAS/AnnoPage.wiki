@@ -1,5 +1,5 @@
 Detection of non-textual elements in documents is performed in AnnoPage using trained YOLO models.
-If you want to train a custom detector for your own data, the process consists of two main steps:
+If you want to train a new detector, the process consists of two main steps:
 1. Preparing a dataset
 2. Training the model
 

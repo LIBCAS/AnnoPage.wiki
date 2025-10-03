@@ -10,4 +10,4 @@ Here is the documentation for AnnoPage and AnnoPage API. Lorem ipsum dolor sit a
 
 ## Training models
 
-Training-modelsAnnoPage uses YOLO-based object detection models to identify non-textual elements in digitized documents. While [pre-trained models are provided](#), you can also train your own detector. Instructions for preparing datasets, training, and evaluating models are described in detail on the [Training YOLO Detectors page](Training-models).
+AnnoPage uses YOLO-based object detection models to identify non-textual elements in digitized documents. While [pre-trained models are provided](#), you can also train your own detector. Instructions for preparing datasets, training, and evaluating models are described in detail on the [Training YOLO Detectors page](Training-models).

@@ -3,8 +3,40 @@ If you want to train a detector to your own data, you need to first prepare a da
 
 ## Dataset
 
-To train a YOLO model, you need a dataset with a particular structure.
-**TODO**
+To train a YOLO model, you need a dataset with this particular structure:
+```
+dataset/
+ ├─ images/
+ │   ├─ train/
+ │   ├─ val/
+ │   └─ test/
+ ├─ labels/
+ │   ├─ train/
+ │   ├─ val/
+ │   └─ test/
+ └─ dataset.yaml
+```
+The `train`, `val`, and `test` directories should contain images (for `images` directory) and text files (for `labels` directory).
+The text files with labels need to follow [YOLO dataset format](https://docs.ultralytics.com/datasets/detect/) where each file contains annotations for corresponding image and individual objects are on separate lines in format `class x_center y_center width height`.
+The file `dataset.yaml` contains information about the dataset and should have this structure:
+```
+path: /absolute/path/to/dataset   # root directory
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: name of class #1
+  1: name of class #2
+  2: name of class #3
+  ...
+```
+
+### AnnoPage Dataset
+
+If you want to use the AnnoPage Dataset to train your model, you can download it on [Zenodo](https://doi.org/10.5281/zenodo.12788419).
+The dataset comes with the required structure and images and labels for all pages downloaded from [Digital Library](https://www.digitalniknihovna.cz/).
+The dataset also contains label files for extra pages from other existing dataset and these pages need to be downloaded manually (links are provided in description on Zenodo), but it also possible to use the dataset without these images.
 
 ## Train YOLO detector
 

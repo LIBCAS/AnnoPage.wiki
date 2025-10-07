@@ -43,7 +43,7 @@ python user_scripts/embed_images.py \
 This exapmle shows how to use the pipeline provided by AnnoPage package.
 Class `PageLayout` stores recognized elements of the document and it is implemented within PERO-OCR.
 The pipeline itself is represented by class `PageParser` and it is initialized with a configuration file.
-The pipeline then takes image and current page layout and updates the page layout through engines defined in the configuration file.
+The pipeline then takes an image and current page layout and updates the page layout through engines defined in the configuration file.
 
 ```python
 import os

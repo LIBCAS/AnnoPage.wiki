@@ -1,7 +1,5 @@
 AnnoPage is a document processing tool that allows detection of non-textual elements on a page, identification of their description within the text, creation of a short description, title, and list of keywords using LLM, and creation of their semantic vector representation (embedding). AnnoPage works similarly to PERO-OCR, has a similar structure, and uses some of its functionalities. At the same time, it is possible to use engines created within AnnoPage in PERO-OCR, which allows for easy use together with text recognition.
 
-## Available engines and models
-
 ## Running AnnoPage
 
 ### Processing images

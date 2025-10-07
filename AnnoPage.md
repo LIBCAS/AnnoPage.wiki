@@ -1,5 +1,7 @@
 _General information_
 
+## Available models
+
 ## Running AnnoPage
 
 ### Processing images

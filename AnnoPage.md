@@ -38,6 +38,50 @@ python user_scripts/embed_images.py \
 
 ## Configuration
 
-## Integration
+## Integration in python
+
+This exapmle shows how to use the pipeline provided by AnnoPage package.
+Class `PageLayout` stores recognized elements of the document and it is implemented within PERO-OCR.
+The pipeline itself is represented by class `PageParser` which takes image and current page layout and updates the page layout through engines defined in the configuration file.
+
+```python
+import os
+import configparser
+import cv2
+import numpy as np
+from pero_ocr.core.layout import PageLayout
+from anno_page.core.page_parser import PageParser
+
+# Read config file.
+config_path = "./config_file.ini"
+config = configparser.ConfigParser()
+config.read(config_path)
+
+# Init the pipeline. 
+# You have to specify config_path to be able to use relative paths inside the config file.
+page_parser = PageParser(config, config_path=os.path.dirname(config_path))
+
+# Read the document page image.
+input_image_path = "page_image.jpg"
+image = cv2.imread(input_image_path, 1)
+
+# Init empty page content. 
+# This object will be updated by the pipeline. Here, id can be any string and it is used to identify the page.
+page_layout = PageLayout(id=input_image_path, page_size=(image.shape[0], image.shape[1]))
+
+# Process the image by the pipeline
+page_layout = page_parser.process_page(image, page_layout)
+
+# Save ALTO XML.
+page_layout.to_altoxml('output_ALTO.xml')
+
+# Save embeddings to JSON
+with open(embeddings_path, 'w') as file:
+  file.write(page_layout.embedding_data.model_dump_json(indent=2) + "\n")
+
+# Save embeddings to JSON Lines
+with open(embeddings_path, 'w') as file:
+  file.write(page_layout.embedding_data.model_dump_jsonlines() + "\n")
+```
 
 

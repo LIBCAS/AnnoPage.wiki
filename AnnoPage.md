@@ -36,6 +36,36 @@ python user_scripts/embed_images.py \
 
 ## Configuration
 
+Configaration contains definition of engines that will be applied on the document.
+Here is an example configuration that uses non-text object detection, image captioning via ChatGPT, and semantic embedding generation using  CLIP model:
+
+```ini
+[LAYOUT_PARSER_1]
+METHOD = LAYOUT_YOLO
+MODEL_PATH = /path/to/trained/yolo/checkpoint.pt
+USE_CPU = no
+DETECTION_THRESHOLD = 0.2
+IMAGE_SIZE = 1024
+
+[OPERATION_1]
+METHOD = GPT_IMAGE_CAPTIONING
+API_KEY = OPENAI_API_KEY
+PROMPT_SETTINGS = /path/to/prompt/settings.json
+CATEGORIES = ["Photograph", "Geometric drawing", "Graph", "Caricature and comics", "Map", "Image", "Other technical drawing", "Floor plan", "Diagram"]
+NUM_PROCESSES = 4
+
+[OPERATION_2]
+METHOD = CLIP_EMBEDDING
+MODEL = clip-ViT-L-14
+PRECISION = 4
+```
+In this example, several values need to be set in order for the configuration to be usable:
+* MODEL_PATH: path to YOLO model checkpoint
+* DETECTION_THRESHOLD: confidence detection threshold of the YOLO model (for more information see [Traning models](Training-models))
+* API_KEY
+* PROMPT_SETTINGS
+
+
 ## Integration in python
 
 This exapmle shows how to use the pipeline provided by AnnoPage package.

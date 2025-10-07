@@ -60,11 +60,19 @@ MODEL = clip-ViT-L-14
 PRECISION = 4
 ```
 In this example, several values need to be set in order for the configuration to be usable:
-* MODEL_PATH: path to YOLO model checkpoint
-* DETECTION_THRESHOLD: confidence detection threshold of the YOLO model (for more information see [Traning models](Training-models))
-* API_KEY
-* PROMPT_SETTINGS
+* `MODEL_PATH`: path to YOLO model checkpoint,
+* `DETECTION_THRESHOLD`: confidence detection threshold of the YOLO model (for more information see [Traning models](Training-models)),
+* `API_KEY`: either OPENAI API key or path to a text file where the first line contains the OPENAI API key,
+* `PROMPT_SETTINGS`: path to a JSON file with prompt settings (see example below).
 
+Example of JSON with prompt settings for ChatGPT:
+```json
+{
+    "model": "gpt-4o-mini",
+    "text": "For the given image, provide details about its content in the following format (omit the 'less than' and 'greater than' symbols): <english-caption>|<czech-caption>|<english-topics>|<czech-topics>|<english-color>|<czech-color>. The <english-caption> and <czech-caption> should be a full sentences describing the image in english and czech, respectively. The <english-topics> and <czech-topics> should be comma-separated lists of topics in english and czech, respectively. Select the <english-color> and <czech-color> from the following list according to the appearance of the image in english and czech: [black-and-white, grayscale, duotone, color] and [černobílý, šedotónový, dvojbarevný, barevný].",
+    "max_tokens": 500
+}
+```
 
 ## Integration in python
 

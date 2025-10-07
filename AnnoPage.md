@@ -1,4 +1,8 @@
-## Processing images
+_General information_
+
+## Running AnnoPage
+
+### Processing images
 
 1. Download [model and configuration file](https://nextcloud.fit.vutbr.cz/s/X86njDqMAbd7ero).
 2. Extract the downloaded ZIP file.
@@ -15,7 +19,7 @@ python user_scripts/parse_folder.py \
   --jsonlines
 ```
 
-## Embedding images
+### Embedding images
 
 1. Do steps 1. and 2. from the previous section.
 2. Run:
@@ -28,3 +32,10 @@ python user_scripts/embed_images.py \
   --device=cuda \
   --jsonlines \
 ```
+
+
+## Configuration
+
+## Integration
+
+

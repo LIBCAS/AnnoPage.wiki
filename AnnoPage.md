@@ -14,7 +14,7 @@ AnnoPage can then be run with the command:
 
 ```bash
 python user_scripts/parse_folder.py \
-  --config=config.ini \
+  --config=/path/to/config.ini \
   --input-image-path=/path/to/dir/with/images \
   --output-xml-path=/path/to/dir/with/page_xmls \ 
   --output-alto-path=/path/to/dir/with/alto_xmls \

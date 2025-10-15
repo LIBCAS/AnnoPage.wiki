@@ -8,7 +8,7 @@ AnnoPage is a command-line tool designed for processing non-textual elements in 
 Before running AnnoPage, ensure that Python and all dependencies listed in the [requirements.txt](#) file are installed.
 AnnoPage operates on batches of images, meaning that the input paths has to be directories, not individual files (with the exception of the configuration file).
 Processing requires a configuration file that defines the processing parameters and, when applicable, specifies the trained models to be used. 
-[A predefined configuration file and a trained model for non-textual elements detection are available for download](#).
+[A predefined configuration file and a trained model for non-textual elements detection are available for download](https://nextcloud.fit.vutbr.cz/s/WfAjWjtWs9jk5JZ).
 The configuration contains settings for detecting non-textual elements, generating image captions via ChatGPT, and creating semantic embeddings.
 Further details about the configuration options and setup requirements are provided in the following section.
 Once the environment and configuration are prepared, AnnoPage can be executed with the following command:

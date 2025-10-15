@@ -33,6 +33,7 @@ API_KEY = OPENAI_API_KEY
 PROMPT_SETTINGS = /path/to/prompt/settings.json
 CATEGORIES = ["Photograph", "Geometric drawing", "Graph", "Caricature and comics", "Map", "Image", "Other technical drawing", "Floor plan", "Diagram"]
 NUM_PROCESSES = 4
+MAX_ATTEMPTS = 3
 
 [OPERATION_2]
 METHOD = CLIP_EMBEDDING

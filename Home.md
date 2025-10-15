@@ -2,7 +2,9 @@ Here is the documentation for AnnoPage and AnnoPage API. Lorem ipsum dolor sit a
 
 ## AnnoPage
 
-In the documentation page for AnnoPage you can find details on installation, configuration setup, running the tool, defining engines for object detection, caption generation, and embedding creation, as well as examples of configuration files and Python integration.
+In the [documentation page for AnnoPage]() you can find details on installation, configuration setup, and how to run the tool.
+There is also example of the configuration containing definition of engines for object detection, caption generation, and embedding creation
+You can also find here how to integrate AnnoPage into PERO-OCR processing pipeline or into your Python code.
 
 ## AnnoPage API
 

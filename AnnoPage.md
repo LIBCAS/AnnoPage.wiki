@@ -69,10 +69,24 @@ Example of JSON with prompt settings for ChatGPT:
 ```json
 {
     "model": "gpt-4o-mini",
-    "text": "For the given image, provide details about its content in the following format (omit the 'less than' and 'greater than' symbols): <english-caption>|<czech-caption>|<english-topics>|<czech-topics>|<english-color>|<czech-color>. The <english-caption> and <czech-caption> should be a full sentences describing the image in english and czech, respectively. The <english-topics> and <czech-topics> should be comma-separated lists of topics in english and czech, respectively. Select the <english-color> and <czech-color> from the following list according to the appearance of the image in english and czech: [black-and-white, grayscale, duotone, color] and [černobílý, šedotónový, dvojbarevný, barevný].",
+    "text": "For the given image, provide details about its content in JSON format with keys: \"caption_en\", \"caption_cz\", \"topics_en\", \"topics_cz\", \"color_en\", \"color_cz\". Do not include markdown or any other sequence, return just the JSON. Values of \"caption_en\" and \"caption_cz\" should be a full sentences describing the image in english and czech, respectively. Values of \"topics_en\" and \"topics_cz\" should be comma-separated lists of topics in english and czech, respectively. Select the \"color_en\" and \"color_cz\" from the following list according to the appearance of the image in english and czech: [black-and-white, grayscale, duotone, color] and [černobílý, šedotónový, dvojbarevný, barevný].",
     "max_tokens": 500
 }
 ```
+
+**IMPORTANT NOTE**: The engine for prompting ChatGPT expects the results to be a JSON which is then parsed to internal structures.
+The JSON must follow this structure:
+```json
+{
+  "caption_en": "string or null",
+  "caption_cz": "string or null",
+  "topics_en": "string or null",
+  "topics_cz": "string or null",
+  "color_en": "string or null",
+  "color_cz": "string or null"
+}
+```
+
 
 ## Integration in python
 

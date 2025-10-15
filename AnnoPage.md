@@ -19,21 +19,6 @@ python user_scripts/parse_folder.py \
   --jsonlines
 ```
 
-### Embedding images
-
-1. Do steps 1. and 2. from the previous section.
-2. Run:
-```bash
-python user_scripts/embed_images.py \
-  --image=/path/to/image.jpg \
-  --page-xml=/path/to/page.xml \
-  --output=/path/to/output.jsonl \
-  --precision=6 \
-  --device=cuda \
-  --jsonlines \
-```
-
-
 ## Configuration
 
 Configaration contains definition of engines that will be applied on the document.

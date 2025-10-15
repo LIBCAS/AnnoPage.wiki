@@ -51,9 +51,9 @@ In this example, several values need to be set in order for the configuration to
 Example of JSON with prompt settings for ChatGPT:
 ```json
 {
-    "model": "gpt-4o-mini",
-    "text": "For the given image, provide details about its content in JSON format with keys: \"caption_en\", \"caption_cz\", \"topics_en\", \"topics_cz\", \"color_en\", \"color_cz\". Do not include markdown or any other sequence, return just the JSON. Values of \"caption_en\" and \"caption_cz\" should be a full sentences describing the image in english and czech, respectively. Values of \"topics_en\" and \"topics_cz\" should be comma-separated lists of topics in english and czech, respectively. Select the \"color_en\" and \"color_cz\" from the following list according to the appearance of the image in english and czech: [black-and-white, grayscale, duotone, color] and [černobílý, šedotónový, dvojbarevný, barevný].",
-    "max_tokens": 500
+  "model": "gpt-4o-mini",
+  "text": "For the given image, provide details about its content in JSON format with keys: \"caption_en\", \"caption_cz\", \"topics_en\", \"topics_cz\", \"color_en\", \"color_cz\". Do not include markdown or any other sequence, return just the JSON. Values of \"caption_en\" and \"caption_cz\" should be a full sentences describing the image in english and czech, respectively. Values of \"topics_en\" and \"topics_cz\" should be comma-separated lists of topics in english and czech, respectively. Select the \"color_en\" and \"color_cz\" from the following list according to the appearance of the image in english and czech: [black-and-white, grayscale, duotone, color] and [černobílý, šedotónový, dvojbarevný, barevný].",
+  "max_tokens": 500
 }
 ```
 

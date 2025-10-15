@@ -17,7 +17,7 @@ python user_scripts/parse_folder.py \
 ## Configuration
 
 Configaration contains definition of engines that will be applied on the document.
-Here is an example configuration that uses non-text object detection, image captioning via ChatGPT, and semantic embedding generation using  CLIP model:
+Here is an example configuration that uses non-textual object detection, image captioning via ChatGPT, and semantic embedding generation using  CLIP model:
 
 ```ini
 [LAYOUT_PARSER_1]

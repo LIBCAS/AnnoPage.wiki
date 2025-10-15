@@ -46,6 +46,8 @@ In this example, several values need to be set in order for the configuration to
 * `API_KEY`: either OPENAI API key or path to a text file where the first line contains the OPENAI API key,
 * `PROMPT_SETTINGS`: path to a JSON file with prompt settings (see example below).
 
+### Prompt Settings
+
 Example of JSON with prompt settings for ChatGPT:
 ```json
 {
@@ -54,6 +56,8 @@ Example of JSON with prompt settings for ChatGPT:
     "max_tokens": 500
 }
 ```
+
+### Image captioning JSON
 
 **IMPORTANT NOTE**: The engine for prompting ChatGPT expects the results to be a JSON which is then parsed to internal structures.
 The JSON must follow this structure:
@@ -68,6 +72,16 @@ The JSON must follow this structure:
 }
 ```
 
+### Usage in PERO-OCR
+
+Engines implemented in AnnoPage can also be used in PERO-OCR.
+In that case, it is needed to define `RUN_OPERATIONS = yes` in the `PAGE_PARSER` section of the configuration file:
+
+```ini
+[PAGE_PARSER]
+...
+RUN_OPERATIONS = yes
+```
 
 ## Integration in python
 

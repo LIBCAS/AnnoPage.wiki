@@ -2,12 +2,7 @@ AnnoPage is a document processing tool that allows detection of non-textual elem
 
 ## Running AnnoPage
 
-### Processing images
 
-1. Download [model and configuration file](https://nextcloud.fit.vutbr.cz/s/X86njDqMAbd7ero).
-2. Extract the downloaded ZIP file.
-3. Enter your OPENAI API KEY to `config.ini` (line 17) or to a text file named `api_key.txt`. If you don't want to run image captioning via OPENAI/ChatGPT, you can comment out this section in the `config.ini`. You can also comment out the section regarding creating embeddings using CLIP.
-4. Run:
 ```bash
 python user_scripts/parse_folder.py \
   --config=config.ini \
@@ -16,7 +11,7 @@ python user_scripts/parse_folder.py \
   --output-alto-path=/path/to/dir/with/alto_xmls \
   --output-render-path=/path/to/dir/with/renders \
   --output-embeddings-path=/path/to/dir/with/embeddings \
-  --jsonlines
+  --embeddings-jsonlines
 ```
 
 ## Configuration

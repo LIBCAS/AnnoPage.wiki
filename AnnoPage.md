@@ -1,7 +1,16 @@
-AnnoPage is a document processing tool that allows detection of non-textual elements on a page, identification of their description within the text, creation of a short description, title, and list of keywords using LLM, and creation of their semantic vector representation (embedding). AnnoPage works similarly to PERO-OCR, has a similar structure, and uses some of its functionalities. At the same time, it is possible to use engines created within AnnoPage in PERO-OCR, which allows for easy use together with text recognition.
+AnnoPage is a document processing tool that allows detection of non-textual elements on a page, identification of their description within the text, creation of a short description, title, and list of keywords using LLM, and creation of their semantic vector representation (embedding). 
+AnnoPage works similarly to PERO-OCR, has a similar structure, and uses some of its functionalities. 
+At the same time, it is possible to use engines created within AnnoPage in PERO-OCR, which allows for easy use together with text recognition.
 
 ## Running AnnoPage
 
+AnnoPage is a tool that is launched from the command line.
+First, you need to have Python and the packages defined in [requirements.txt](#) installed.
+AnnoPage always works with batches of images, i.e., the input consists of paths to directories, not specific files (except for the path to the configuration file).
+The processing also requires a configuration that defines the processing parameters and, if necessary, trained models.
+A [configuration and model are available for download](#), which are designed to detect non-textual elements, generate image captions using ChatGPT, and create semantic embeddings.
+More information about the configuration and what needs to be set up can be found below.
+AnnoPage can then be run with the command:
 
 ```bash
 python user_scripts/parse_folder.py \

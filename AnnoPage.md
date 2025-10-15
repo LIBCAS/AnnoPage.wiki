@@ -4,13 +4,14 @@ At the same time, it is possible to use engines created within AnnoPage in PERO-
 
 ## Running AnnoPage
 
-AnnoPage is a tool that is launched from the command line.
-First, you need to have Python and the packages defined in [requirements.txt](#) installed.
-AnnoPage always works with batches of images, i.e., the input consists of paths to directories, not specific files (except for the path to the configuration file).
-The processing also requires a configuration that defines the processing parameters and, if necessary, trained models.
-A [configuration and model are available for download](#), which are designed to detect non-textual elements, generate image captions using ChatGPT, and create semantic embeddings.
-More information about the configuration and what needs to be set up can be found below.
-AnnoPage can then be run with the command:
+AnnoPage is a command-line tool designed for processing non-textual elements in document images.
+Before running AnnoPage, ensure that Python and all dependencies listed in the [requirements.txt](#) file are installed.
+AnnoPage operates on batches of images, meaning that the input paths has to be directories, not individual files (with the exception of the configuration file).
+Processing requires a configuration file that defines the processing parameters and, when applicable, specifies the trained models to be used. 
+[A predefined configuration file and a trained model for non-textual elements detection are available for download](#).
+The configuration contains settings for detecting non-textual elements, generating image captions via ChatGPT, and creating semantic embeddings.
+Further details about the configuration options and setup requirements are provided in the following section.
+Once the environment and configuration are prepared, AnnoPage can be executed with the following command:
 
 ```bash
 python user_scripts/parse_folder.py \

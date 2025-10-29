@@ -16,11 +16,12 @@ Once the environment and configuration are prepared, AnnoPage can be executed wi
 ```bash
 python user_scripts/parse_folder.py \
   --config=/path/to/config.ini \
-  --input-image-path=/path/to/dir/with/images \
-  --output-xml-path=/path/to/dir/with/page_xmls \ 
-  --output-alto-path=/path/to/dir/with/alto_xmls \
-  --output-render-path=/path/to/dir/with/renders \
-  --output-embeddings-path=/path/to/dir/with/embeddings \
+  --input-image-path=/path/to/dir/with/input/images \
+  --input-alto-path=/path/to/dir/with/input/alto_xmls \
+  --output-xml-path=/path/to/dir/with/output/page_xmls \ 
+  --output-alto-path=/path/to/dir/with/output/alto_xmls \
+  --output-render-path=/path/to/dir/with/output/renders \
+  --output-embeddings-path=/path/to/dir/with/output/embeddings \
   --embeddings-jsonlines
 ```
 

@@ -31,7 +31,114 @@ Examples of both types of outputs are shown below.
 
 ### ALTO XML
 
+When exporting to ALTO XML, AnnoPage typically adds information to the `PrintSpace` and `Tags` elements.
+The `PrintSpace` element contains data about individual detected non-textual objects, while the `Tags` element stores metadata related to those objects.
+
+Within `PrintSpace`, the tool inserts a `ComposedBlock`, which includes attributes such as id, type, object's position and size. The block can also contain a `TAGREFS` attribute that links the element to corresponding metadata defined in `Tags`. Inside each `ComposedBlock`, there is a `GraphicalElement` describing the graphical object itself.
+
+Within the `Tags` section, AnnoPage can add three types of elements: `LayoutTag`, `StructureTag`, and `OtherTag`.
+The main element is `LayoutTag`, which contains a `MODS` record specifying the object’s type, dimensions, and content-related information (for example, a description).
+The `LayoutTag` element then may contain links to associated `StructureTag` and `OtherTag` elements, both of which also include data encoded in `MODS`.
+The `StructureTag` provides information related to the object that is directly present on the page, such as specifying lines which belong to a caption of the object.
+The `OtherTag` contains information about lines that are related to the object, such as those referring to it.
+
+```xml
+<?xml version='1.0' encoding='utf-8'?>
+<alto xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:mods="http://www.loc.gov/mods/v3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#">
+  ...
+  <Tags>
+    <LayoutTag ID="image_001" TYPE="Structural" LABEL="Image">
+      <XmlData>
+        <mods:mods ID="MODS_image_001">
+          <mods:typeOfResource>still image</mods:typeOfResource>
+          <mods:genre altRepGroup="genre-1" lang="eng">image</mods:genre>
+          <mods:genre altRepGroup="genre-1" lang="cze">obrázek</mods:genre>
+          <mods:physicalDescription>
+            <mods:extent unit="pixels">265x507</mods:extent>
+          </mods:physicalDescription>
+          <mods:physicalDescription altRepGroup="color-1">
+            <mods:form type="color" lang="eng">black-and-white</mods:form>
+          </mods:physicalDescription>
+          <mods:physicalDescription altRepGroup="color-1">
+            <mods:form type="color" lang="cze">černobílý</mods:form>
+          </mods:physicalDescription>
+          <mods:abstract altRepGroup="abstract-1" lang="eng">The image features two vintage clocks, one standing tall and another lying down, showcasing intricate designs.</mods:abstract>
+          <mods:abstract altRepGroup="abstract-1" lang="cze">Obrázek zobrazuje dva vintage hodiny, jedny stojí vztyčené a druhé leží, přičemž ukazují složité vzory.</mods:abstract>
+          <mods:subject altRepGroup="subject-1">
+            <mods:topic lang="eng">clocks, vintage, design, antiques</mods:topic>
+          </mods:subject>
+          <mods:subject altRepGroup="subject-1">
+            <mods:topic lang="cze">hodiny, vintage, design, starožitnosti</mods:topic>
+          </mods:subject>
+          <mods:identifier type="uuid">uuid:35036292-78fc-42b1-85f8-5800cee2ed9a</mods:identifier>
+          <mods:recordInfo>
+            <mods:recordCreationDate>2025-10-17T11:40:10</mods:recordCreationDate>
+            <mods:recordContentSource>Orbis Pictus</mods:recordContentSource>
+            <mods:descriptionStandard>StandardNDK</mods:descriptionStandard>
+            <mods:recordOrigin>machine-generated</mods:recordOrigin>
+            <mods:recordInfoNote type="confidence">0.933</mods:recordInfoNote>
+            <mods:recordIdentifier source="Orbis Pictus">uuid:c958ca8d-4a74-4a8d-acf0-50b571ec6c13</mods:recordIdentifier>
+            <mods:languageOfCataloging>
+              <mods:languageTerm authority="iso639-2b">eng</mods:languageTerm>
+              <mods:languageTerm authority="iso639-2b">cze</mods:languageTerm>
+            </mods:languageOfCataloging>
+          </mods:recordInfo>
+        </mods:mods>
+      </XmlData>
+    </LayoutTag>
+    ...
+  </Tags>
+  <Layout>
+    <Page ID="id_cc1bf118-6403-11e4-89a9-001b63bd97ba" PHYSICAL_IMG_NR="1" HEIGHT="5136" WIDTH="3674">
+      <TopMargin HEIGHT="229" WIDTH="3674" VPOS="0" HPOS="0"/>
+      <LeftMargin HEIGHT="5136" WIDTH="196" VPOS="0" HPOS="0"/>
+      <RightMargin HEIGHT="5136" WIDTH="0" VPOS="0" HPOS="3674"/>
+      <BottomMargin HEIGHT="0" WIDTH="3674" VPOS="5136" HPOS="0"/>
+      <PrintSpace HEIGHT="4906" WIDTH="3477" VPOS="229" HPOS="196">
+        ...
+        <ComposedBlock ID="id_cc1bf118-6403-11e4-89a9-001b63bd97ba_CB0001" TYPE="Image" HEIGHT="507" WIDTH="265" VPOS="2859" HPOS="1532" TAGREFS="image_001">
+          <GraphicalElement ID="image_001" HEIGHT="507" WIDTH="265" VPOS="2859" HPOS="1532"/>
+        </ComposedBlock>
+        ...
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>
+```
+
 ### Embeddings JSON
+
+The embedding output is available in either JSON or JSONLines format.
+In the JSON format, the file contains a list of objects, where each object includes:
+* Metadata — such as the non-textual object ID, its type, processing information, and other relevant attributes.
+* The embedding vector itself.
+
+In the JSONLines format, each line represents a separate object containing the same data structure as in the JSON version.
+
+```json
+[
+  {
+    "id": "uuid:333351b8-68ac-4115-b56f-db41ceb30265",
+    "tag_id": "geometricDrawing_001",
+    "page_uuid": "6ad28a70-1122-11e3-9439-005056825209",
+    "category": "geometricDrawing",
+    "processing_info": {
+      "system": "AnnoPage",
+      "version": "0.1",
+      "datetime": "2025-10-17T11:40:00.035038",
+      "model": "clip-ViT-L-14",
+      "precision": 8
+    },
+    "embedding": [
+      1.10674465,
+      0.50070035,
+      0.28315732,
+      ...
+    ]
+  },
+  ...
+]
+```
 
 ## Configuration
 

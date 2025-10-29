@@ -18,12 +18,20 @@ python user_scripts/parse_folder.py \
   --config=/path/to/config.ini \
   --input-image-path=/path/to/dir/with/input/images \
   --input-alto-path=/path/to/dir/with/input/alto_xmls \
-  --output-xml-path=/path/to/dir/with/output/page_xmls \ 
   --output-alto-path=/path/to/dir/with/output/alto_xmls \
   --output-render-path=/path/to/dir/with/output/renders \
   --output-embeddings-path=/path/to/dir/with/output/embeddings \
   --embeddings-jsonlines
 ```
+
+## Outputs
+
+AnnoPage produces two main types of outputs: ALTO XML and JSON with embeddings.
+Examples of both types of outputs are shown below.
+
+### ALTO XML
+
+### Embeddings JSON
 
 ## Configuration
 

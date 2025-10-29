@@ -115,7 +115,7 @@ In the JSON format, the file contains a list of objects, where each object inclu
 
 In the JSONLines format, each line represents a separate object containing the same data structure as in the JSON version.
 
-```json
+```jsonc
 [
   {
     "id": "uuid:333351b8-68ac-4115-b56f-db41ceb30265",
@@ -133,10 +133,10 @@ In the JSONLines format, each line represents a separate object containing the s
       1.10674465,
       0.50070035,
       0.28315732,
-      ...
+      // ...
     ]
   },
-  ...
+  // ...
 ]
 ```
 

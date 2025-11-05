@@ -146,14 +146,13 @@ Configaration contains definition of engines that will be applied on the documen
 Here is an example configuration that uses non-textual object detection, image captioning via ChatGPT, and semantic embedding generation using  CLIP model:
 
 ```ini
-[LAYOUT_PARSER_1]
-METHOD = LAYOUT_YOLO
-MODEL_PATH = /path/to/trained/yolo/checkpoint.pt
-USE_CPU = no
-DETECTION_THRESHOLD = 0.2
+[OPERATION_1]
+METHOD = YOLO_DETECTOR
+MODEL_PATH = ./annopage_nontextual_element_detector.pt
+DETECTION_THRESHOLD = 0.283
 IMAGE_SIZE = 1024
 
-[OPERATION_1]
+[OPERATION_2]
 METHOD = GPT_IMAGE_CAPTIONING
 API_KEY = OPENAI_API_KEY
 PROMPT_SETTINGS = /path/to/prompt/settings.json
@@ -161,7 +160,7 @@ CATEGORIES = ["Photograph", "Geometric drawing", "Graph", "Caricature and comics
 NUM_PROCESSES = 4
 MAX_ATTEMPTS = 3
 
-[OPERATION_2]
+[OPERATION_3]
 METHOD = CLIP_EMBEDDING
 MODEL = clip-ViT-L-14
 PRECISION = 4

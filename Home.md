@@ -12,4 +12,4 @@ You can also find here how to integrate AnnoPage into PERO-OCR processing pipeli
 
 ## Training YOLO models
 
-AnnoPage uses YOLO-based object detection models to identify non-textual elements in digitized documents. While [pre-trained models are provided in models directory](#), you can also train your own detector. Instructions for preparing datasets, training, and evaluating models are described in detail on the [Training YOLO Detectors page](Training-YOLO-models).
+AnnoPage uses YOLO-based object detection models to identify non-textual elements in digitized documents. While [pre-trained models are provided in models directory](https://github.com/LIBCAS/AnnoPage/tree/main/models), you can also train your own detector. Instructions for preparing datasets, training, and evaluating models are described in detail on the [Training YOLO Detectors page](Training-YOLO-models).

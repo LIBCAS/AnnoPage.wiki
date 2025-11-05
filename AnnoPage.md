@@ -148,7 +148,7 @@ Here is an example configuration that uses non-textual object detection, image c
 ```ini
 [OPERATION_1]
 METHOD = YOLO_DETECTOR
-MODEL_PATH = ./annopage_nontextual_element_detector.pt
+MODEL_PATH = /path/to/yolo/model.pt
 DETECTION_THRESHOLD = 0.283
 IMAGE_SIZE = 1024
 

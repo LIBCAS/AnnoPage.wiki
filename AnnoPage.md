@@ -147,7 +147,7 @@ Here is an example configuration that uses non-textual object detection, image c
 
 ```ini
 [OPERATION_1]
-METHOD = YOLO_DETECTOR
+METHOD = YOLO_DETECTION
 MODEL_PATH = /path/to/yolo/model.pt
 DETECTION_THRESHOLD = 0.283
 IMAGE_SIZE = 1024

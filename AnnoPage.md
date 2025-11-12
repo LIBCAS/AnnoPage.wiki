@@ -18,10 +18,29 @@ python user_scripts/parse_folder.py \
   --config=/path/to/config.ini \
   --input-image-path=/path/to/dir/with/input/images \
   --input-alto-path=/path/to/dir/with/input/alto_xmls \
+  --input-metadata-path=/path/to/metadata.json \
   --output-alto-path=/path/to/dir/with/output/alto_xmls \
   --output-render-path=/path/to/dir/with/output/renders \
   --output-embeddings-path=/path/to/dir/with/output/embeddings \
   --embeddings-jsonlines
+```
+
+### Metadata specification
+
+When generating image captions using ChatGPT, it is possible to include additional metadata about the page and use them in the prompts.
+The metadata are specified in a JSON file containing page names as keys and dictionaries of metadata as values.
+An example of such a JSON file is shown below:
+
+```jsonc
+{
+  "page_image_001.jpg": {
+    "title": "Orbis Pictus",
+    "author": "John Amos Comenius",
+    "publication_year": 1658,
+    // ...
+  }, 
+  // ...
+}
 ```
 
 ## Outputs
@@ -173,11 +192,19 @@ In this example, several values need to be set in order for the configuration to
 
 ### Prompt Settings
 
+The prompt settings for ChatGPT are defined in a JSON file. 
+The JSON file contains specification of the model to be used, definition of the prompt, and the maximum number of tokens in the response.
+The prompt text can be either a single string used for each category or a dictionary where keys are category names and values are the corresponding prompts.
+You can also use ``default`` key which is used when a prompt is not defined for a particular category.
+In all cases, the prompt is used as a [jinja2 template](https://jinja.palletsprojects.com/en/stable/templates/), where placeholders can be used to insert information about the element's category and page metadata.
+The category of the non-textual element can be inserted using the `{{ category }}` placeholder and the page metadata can be accessed using their name specified in the metadata JSON (see Metadata specification section).
+The output of the prompt has to be a valid JSON following the structure defined in the next section.
+
 Example of JSON with prompt settings for ChatGPT:
 ```json
 {
   "model": "gpt-4o-mini",
-  "text": "For the given image, provide details about its content in JSON format with keys: \"caption_en\", \"caption_cz\", \"topics_en\", \"topics_cz\", \"color_en\", \"color_cz\". Do not include markdown or any other sequence, return just the JSON. Values of \"caption_en\" and \"caption_cz\" should be a full sentences describing the image in english and czech, respectively. Values of \"topics_en\" and \"topics_cz\" should be comma-separated lists of topics in english and czech, respectively. Select the \"color_en\" and \"color_cz\" from the following list according to the appearance of the image in english and czech: [black-and-white, grayscale, duotone, color] and [černobílý, šedotónový, dvojbarevný, barevný].",
+  "text": "Describe the following visual object of category '{{ category }}'. Format the output as a JSON with keys: \"caption_en\", \"caption_cz\", \"topics_en\", \"topics_cz\", \"color_en\", \"color_cz\". Do not include markdown or any other sequence, return just the JSON. Values of \"caption_en\" and \"caption_cz\" should be a full sentences describing the image in english and czech, respectively. Values of \"topics_en\" and \"topics_cz\" should be comma-separated lists of topics in english and czech, respectively. Select the \"color_en\" and \"color_cz\" from the following list according to the appearance of the image in english and czech: [black-and-white, grayscale, duotone, color] and [černobílý, šedotónový, dvojbarevný, barevný]. Use the following metadata to help you generate the description: {% if title is defined and title is not none %} title: {{ title }}{% endif %}; {% if author is defined and author is not none %} author: {{ author }}{% endif %}; {% if publication_year is defined and publication_year is not none %} publication year: {{ publication_year }}{% endif %}.",
   "max_tokens": 500
 }
 ```
@@ -254,5 +281,3 @@ with open(embeddings_path, 'w') as file:
 with open(embeddings_path, 'w') as file:
   file.write(page_layout.embedding_data.model_dump_jsonlines() + "\n")
 ```
-
-

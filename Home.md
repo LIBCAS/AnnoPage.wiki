@@ -1,4 +1,7 @@
-Here is the documentation for AnnoPage and AnnoPage API. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+Welcome to the AnnoPage documentation!
+AnnoPage is an open-source tool for automatic processing of digitized documents.
+It uses machine learning models for object detection, image captioning, and semantic embedding generation to create rich metadata for scanned pages.
+This documentation provides comprehensive information on how to install, configure, and use AnnoPage, as well as details on its API and instructions for training custom YOLO models for object detection.
 
 ## AnnoPage
 
@@ -8,7 +11,8 @@ You can also find here how to integrate AnnoPage into PERO-OCR processing pipeli
 
 ## AnnoPage API
 
-[AnnoPage API](AnnoPage-API) Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+The [documentation page for AnnoPage API](AnnoPage-API) describes how to use the AnnoPage functionality programmatically using REST API.
+It contains description of main parts of the entire system and the typical communication workflow, along with examples on running the individual parts.
 
 ## Training YOLO models
 

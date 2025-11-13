@@ -1,4 +1,3 @@
-Welcome to the AnnoPage documentation!
 AnnoPage is an open-source tool for automatic processing of digitized documents.
 It uses machine learning models for object detection, image captioning, and semantic embedding generation to create rich metadata for scanned pages.
 This documentation provides comprehensive information on how to install, configure, and use AnnoPage, as well as details on its API and instructions for training custom YOLO models for object detection.

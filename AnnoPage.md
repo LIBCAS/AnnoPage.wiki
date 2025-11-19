@@ -5,7 +5,7 @@ At the same time, it is possible to use engines created within AnnoPage in PERO-
 ## Running AnnoPage
 
 AnnoPage is a command-line tool designed for processing non-textual elements in document images.
-Before running AnnoPage, ensure that Python and all dependencies listed in the [requirements](#) are installed.
+Before running AnnoPage, ensure that Python and required packages are installed.
 AnnoPage operates on batches of images, meaning that the input paths has to be directories, not individual files (with the exception of the configuration file).
 Processing requires a configuration file that defines the processing parameters and, when applicable, specifies the trained models to be used. 
 [A predefined configuration files and a trained model for non-textual elements detection are available in models directory](https://github.com/LIBCAS/AnnoPage/tree/main/models).

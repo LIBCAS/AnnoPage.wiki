@@ -40,10 +40,12 @@ After processing, the worker creates a ZIP archive with the results, uploads it 
 The worker can be launched using the following command:
 
 ```bash
-python api/worker.py \
+python worker.py \
     --api-url=ANNOPAGE_API_URL \
     --api-key=ANNOPAGE_API_KEY \
-    --wait=10
+    --base-dir=/path/to/base/processing/dir \
+    --polling-interval=5 \
+    --logging-level=DEBUG
 ```
 
 `ANNOPAGE_API_URL` is the API server URL, `ANNOPAGE_API_KEY` is the worker’s API key, and `--wait` defines the delay (in seconds) between polling attempts for new jobs.
@@ -55,14 +57,28 @@ The Client is a command-line tool that allows users to communicate with AnnoPage
 You can run the client using:
 
 ```bash
-python api/client.py \
-    --api-url=ANNOPAGE_API_URL \
-    --api-key=ANNOPAGE_API_KEY \
-    --images=/path/to/dir/with/images \
-    --alto=/path/to/dir/with/alto_xmls \
-    --config=/path/to/config.json \
+python client.py \
+    --images=/path/to/directory/with/images \
     --metadata=/path/to/metadata.json \
-    --output=/path/to/output.zip
+    --image-captioning-settings=/path/to/image_captioning_settings.json
+    --api-key=ANNOPAGE_API_KEY \
+    --api-url=ANNOPAGE_API_URL \
+    --output=/path/to/output/directory \
+    --output-alto \
+    --output-embeddings \
+    --output-embeddings-jsonlines \
+    --output-renders \
+    --output-crops \
+    --output-image-captioning-prompts
 ```
 
 `ANNOPAGE_API_URL` is the API server URL, `ANNOPAGE_API_KEY` is the user’s API key, and the remaining arguments are paths to the required directories or files.
+
+You can also use the client to list all the available processing engines:
+```bash
+python client.py \
+    --list-engines \
+    --api-key=ANNOPAGE_API_KEY \
+    --api-url=ANNOPAGE_API_URL \
+```
+

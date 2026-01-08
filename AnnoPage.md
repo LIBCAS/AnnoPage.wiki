@@ -25,9 +25,6 @@ python user_scripts/parse_folder.py \
   --embeddings-jsonlines
 ```
 
-### Command-line arguments
-TODO
-
 ## Inputs
 
 ### Configuration

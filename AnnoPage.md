@@ -5,7 +5,7 @@ At the same time, it is possible to use engines created within AnnoPage in PERO-
 ## Running AnnoPage
 
 AnnoPage is a command-line tool designed for processing non-textual elements in document images.
-Before running AnnoPage, ensure that Python and required packages are installed.
+Before running AnnoPage, ensure that Python and all dependencies listed in the [requirements](#) are installed.
 AnnoPage operates on batches of images, meaning that the input paths has to be directories, not individual files (with the exception of the configuration file).
 Processing requires a configuration file that defines the processing parameters and, when applicable, specifies the trained models to be used. 
 [A predefined configuration files and a trained model for non-textual elements detection are available in models directory](https://github.com/LIBCAS/AnnoPage/tree/main/models).
@@ -25,7 +25,85 @@ python user_scripts/parse_folder.py \
   --embeddings-jsonlines
 ```
 
-### Metadata specification
+### Command-line arguments
+TODO
+
+## Inputs
+
+### Configuration
+
+Configuration contains definition of engines that will be applied on the document.
+Here is an example configuration that uses non-textual object detection, image captioning via ChatGPT, and semantic embedding generation using  CLIP model:
+
+```ini
+[OPERATION_1]
+METHOD = YOLO_DETECTION
+MODEL_PATH = /path/to/yolo/model.pt
+DETECTION_THRESHOLD = 0.283
+IMAGE_SIZE = 1024
+
+[OPERATION_2]
+METHOD = GPT_IMAGE_CAPTIONING
+API_KEY = OPENAI_API_KEY
+PROMPT_SETTINGS = /path/to/prompt/settings.json
+CATEGORIES = ["Photograph", "Geometric drawing", "Graph", "Caricature and comics", "Map", "Image", "Other technical drawing", "Floor plan", "Diagram"]
+NUM_PROCESSES = 4
+MAX_ATTEMPTS = 3
+
+[OPERATION_3]
+METHOD = CLIP_IMAGE_EMBEDDING
+MODEL = clip-ViT-L-14
+PRECISION = 4
+```
+In this example, several values need to be set in order for the configuration to be usable:
+* `MODEL_PATH`: path to YOLO model checkpoint,
+* `DETECTION_THRESHOLD`: confidence detection threshold of the YOLO model (for more information see [Traning models](Training-models)),
+* `API_KEY`: either OPENAI API key or path to a text file where the first line contains the OPENAI API key,
+* `PROMPT_SETTINGS`: path to a JSON file with prompt settings (see example below).
+
+#### Prompt Settings
+
+The prompt settings for ChatGPT are defined in a JSON file. 
+The JSON file contains specification of the model to be used, definition of the prompt, and the maximum number of tokens in the response.
+The prompt text can be either a single string used for each category or a dictionary where keys are category names and values are the corresponding prompts.
+You can also use ``default`` key which is used when a prompt is not defined for a particular category.
+In all cases, the prompt is used as a [jinja template](https://jinja.palletsprojects.com/en/stable/templates/), where placeholders can be used to insert information about the element's category and page metadata.
+The category of the non-textual element can be inserted using the `{{ category }}` placeholder and the page metadata can be accessed using their name specified in the metadata JSON (see Metadata specification section).
+The output of the prompt has to be a valid JSON following the structure defined in the next section.
+
+Example of JSON with prompt settings for ChatGPT:
+```json
+{
+  "model": "gpt-4o-mini",
+  "text": {
+    "image": "Describe the following image ...",
+    "photograph": "For the provided photograph, generate ...",
+    "default": "Caption the attached picture using ..."
+  }
+  "max_tokens": 500
+}
+
+```
+
+#### Image captioning JSON
+
+**IMPORTANT NOTE**: The engine for prompting ChatGPT expects the results to be a JSON which is then parsed to internal structures.
+The JSON must follow this structure:
+```json
+{
+  "description_en": "string or null",
+  "description_cz": "string or null",
+  "caption_en": "string or null",
+  "caption_cz": "string or null",
+  "topics_en": "string, list of strings or null",
+  "topics_cz": "string list of strings or null",
+  "color_en": "string or null",
+  "color_cz": "string or null"
+}
+
+```
+
+### Metadata
 
 When generating image captions using ChatGPT, it is possible to include additional metadata about the page and use them in the prompts.
 The metadata are specified in a JSON file containing page names as keys and dictionaries of metadata as values.
@@ -159,82 +237,6 @@ In the JSONLines format, each line represents a separate object containing the s
 ]
 ```
 
-## Configuration
-
-Configaration contains definition of engines that will be applied on the document.
-Here is an example configuration that uses non-textual object detection, image captioning via ChatGPT, and semantic embedding generation using  CLIP model:
-
-```ini
-[OPERATION_1]
-METHOD = YOLO_DETECTION
-MODEL_PATH = /path/to/yolo/model.pt
-DETECTION_THRESHOLD = 0.283
-IMAGE_SIZE = 1024
-
-[OPERATION_2]
-METHOD = GPT_IMAGE_CAPTIONING
-API_KEY = OPENAI_API_KEY
-PROMPT_SETTINGS = /path/to/prompt/settings.json
-CATEGORIES = ["Photograph", "Geometric drawing", "Graph", "Caricature and comics", "Map", "Image", "Other technical drawing", "Floor plan", "Diagram"]
-NUM_PROCESSES = 4
-MAX_ATTEMPTS = 3
-
-[OPERATION_3]
-METHOD = CLIP_IMAGE_EMBEDDING
-MODEL = clip-ViT-L-14
-PRECISION = 4
-```
-In this example, several values need to be set in order for the configuration to be usable:
-* `MODEL_PATH`: path to YOLO model checkpoint,
-* `DETECTION_THRESHOLD`: confidence detection threshold of the YOLO model (for more information see [Traning models](Training-models)),
-* `API_KEY`: either OPENAI API key or path to a text file where the first line contains the OPENAI API key,
-* `PROMPT_SETTINGS`: path to a JSON file with prompt settings (see example below).
-
-### Prompt Settings
-
-The prompt settings for ChatGPT are defined in a JSON file. 
-The JSON file contains specification of the model to be used, definition of the prompt, and the maximum number of tokens in the response.
-The prompt text can be either a single string used for each category or a dictionary where keys are category names and values are the corresponding prompts.
-You can also use ``default`` key which is used when a prompt is not defined for a particular category.
-In all cases, the prompt is used as a [jinja2 template](https://jinja.palletsprojects.com/en/stable/templates/), where placeholders can be used to insert information about the element's category and page metadata.
-The category of the non-textual element can be inserted using the `{{ category }}` placeholder and the page metadata can be accessed using their name specified in the metadata JSON (see Metadata specification section).
-The output of the prompt has to be a valid JSON following the structure defined in the next section.
-
-Example of JSON with prompt settings for ChatGPT:
-```json
-{
-  "model": "gpt-4o-mini",
-  "text": "Describe the following visual object of category '{{ category }}'. Format the output as a JSON with keys: \"caption_en\", \"caption_cz\", \"topics_en\", \"topics_cz\", \"color_en\", \"color_cz\". Do not include markdown or any other sequence, return just the JSON. Values of \"caption_en\" and \"caption_cz\" should be a full sentences describing the image in english and czech, respectively. Values of \"topics_en\" and \"topics_cz\" should be comma-separated lists of topics in english and czech, respectively. Select the \"color_en\" and \"color_cz\" from the following list according to the appearance of the image in english and czech: [black-and-white, grayscale, duotone, color] and [černobílý, šedotónový, dvojbarevný, barevný]. Use the following metadata to help you generate the description: {% if title is defined and title is not none %} title: {{ title }}{% endif %}; {% if author is defined and author is not none %} author: {{ author }}{% endif %}; {% if publication_year is defined and publication_year is not none %} publication year: {{ publication_year }}{% endif %}.",
-  "max_tokens": 500
-}
-```
-
-### Image captioning JSON
-
-**IMPORTANT NOTE**: The engine for prompting ChatGPT expects the results to be a JSON which is then parsed to internal structures.
-The JSON must follow this structure:
-```json
-{
-  "caption_en": "string or null",
-  "caption_cz": "string or null",
-  "topics_en": "string or null",
-  "topics_cz": "string or null",
-  "color_en": "string or null",
-  "color_cz": "string or null"
-}
-```
-
-### Usage in PERO-OCR
-
-Engines implemented in AnnoPage can also be used in PERO-OCR.
-In that case, it is needed to define `RUN_OPERATIONS = yes` in the `PAGE_PARSER` section of the configuration file:
-
-```ini
-[PAGE_PARSER]
-...
-RUN_OPERATIONS = yes
-```
-
 ## Integration in python
 
 This exapmle shows how to use the pipeline provided by AnnoPage package.
@@ -282,4 +284,13 @@ with open(embeddings_path, 'w') as file:
   file.write(page_layout.embedding_data.model_dump_jsonlines() + "\n")
 ```
 
+## Usage in PERO-OCR
 
+Engines implemented in AnnoPage can also be used in PERO-OCR.
+In that case, it is needed to define `RUN_OPERATIONS = yes` in the `PAGE_PARSER` section of the configuration file:
+
+```ini
+[PAGE_PARSER]
+...
+RUN_OPERATIONS = yes
+```

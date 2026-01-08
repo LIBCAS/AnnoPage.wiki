@@ -26,6 +26,9 @@ A typical workflow for processing pages with AnnoPage API includes the following
 7. The worker uploads the final result back to AnnoPageAPI and marks the job as completed.  
 8. The client downloads the results from AnnoPageAPI once the job is finished.
 
+The AnnoPage API can be started using the `annopage_api` command (if installed via pip) or by directly running the `api/server.py` script.
+The API can be configured using environment variables defined in [DocAPI configuration file](https://github.com/DCGM/DocAPI/blob/main/doc_api/config.py).
+
 ## AnnoPage
 
 For details, see the [AnnoPage documentation](AnnoPage).
@@ -37,15 +40,12 @@ It periodically attempts to retrieve a new job from the API.
 Once a job is received, the worker downloads all required data (images, ALTO XML files, metadata, and configuration), prepares the processing configuration, and executes AnnoPage.  
 After processing, the worker creates a ZIP archive with the results, uploads it to AnnoPage API and marks the job as completed.
 
-The worker can be launched using the following command:
+The worker can be launched using `annopage_worker` command (if installed via pip) or by directly running the `api/worker.py` script:
 
 ```bash
-python worker.py \
-    --api-url=ANNOPAGE_API_URL \
-    --api-key=ANNOPAGE_API_KEY \
-    --base-dir=/path/to/base/processing/dir \
-    --polling-interval=5 \
-    --logging-level=DEBUG
+annopage_worker \
+  --api-url=ANNOPAGE_API_URL \
+  --api-key=ANNOPAGE_API_KEY
 ```
 
 `ANNOPAGE_API_URL` is the API server URL, `ANNOPAGE_API_KEY` is the worker’s API key, and `--wait` defines the delay (in seconds) between polling attempts for new jobs.
@@ -54,31 +54,26 @@ python worker.py \
 
 The Client is a command-line tool that allows users to communicate with AnnoPage API. The script creates a job, uploads the data, waits for the processing to complete, and then downloads the final results into the specified output file.
 
-You can run the client using:
+You can run the client using the `annopage_client` command (if installed via pip) or by directly running the `api/client.py` script:
 
 ```bash
-python client.py \
-    --images=/path/to/directory/with/images \
-    --metadata=/path/to/metadata.json \
-    --image-captioning-settings=/path/to/image_captioning_settings.json
-    --api-key=ANNOPAGE_API_KEY \
-    --api-url=ANNOPAGE_API_URL \
-    --output=/path/to/output/directory \
-    --output-alto \
-    --output-embeddings \
-    --output-embeddings-jsonlines \
-    --output-renders \
-    --output-crops \
-    --output-image-captioning-prompts
+annopage_client \
+  --api-url=ANNOPAGE_API_URL \
+  --api-key=ANNOPAGE_API_KEY \
+  --images=/path/to/dir/with/images \
+  --alto=/path/to/dir/with/alto_xmls \
+  --config=/path/to/config.json \
+  --metadata=/path/to/metadata.json \
+  --output=/path/to/output.zip
 ```
 
 `ANNOPAGE_API_URL` is the API server URL, `ANNOPAGE_API_KEY` is the user’s API key, and the remaining arguments are paths to the required directories or files.
 
-You can also use the client to list all the available processing engines:
-```bash
-python client.py \
-    --list-engines \
-    --api-key=ANNOPAGE_API_KEY \
-    --api-url=ANNOPAGE_API_URL \
-```
+You can also list all engines available in AnnoPage API using the following command:
 
+```bash
+annopage_client \
+  --list-engines \
+  --api-url=ANNOPAGE_API_URL \
+  --api-key=ANNOPAGE_API_KEY
+```

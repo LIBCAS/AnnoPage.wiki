@@ -83,7 +83,7 @@ Example of JSON with prompt settings for ChatGPT:
 
 #### Image captioning JSON
 
-**IMPORTANT NOTE**: The engine for prompting ChatGPT expects the results to be a JSON which is then parsed to internal structures.
+The engine for prompting ChatGPT expects the results to be a JSON which is then parsed to internal structures.
 The JSON must follow this structure:
 ```json
 {

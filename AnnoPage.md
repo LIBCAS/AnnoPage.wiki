@@ -81,6 +81,8 @@ Example of JSON with prompt settings for ChatGPT:
 
 ```
 
+Na example of such file currently used within AnnoPage project can be found in [resources](https://github.com/LIBCAS/AnnoPage/tree/main/resources) directory.
+
 #### Image captioning JSON
 
 The engine for prompting ChatGPT expects the results to be a JSON which is then parsed to internal structures.

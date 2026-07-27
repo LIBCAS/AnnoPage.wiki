@@ -69,8 +69,9 @@ The category of the non-textual element can be inserted using the `{{ category }
 The output of the prompt has to be a valid JSON following the structure defined in the next section.
 
 Example of JSON with prompt settings for ChatGPT:
-```json
+```jsonc
 {
+  "api": "https://openrouter.ai/api/v1/chat/completions",  // optional; user can specify either full URL or a name from llm_api_aliases.json (see below)
   "model": "gpt-4o-mini",
   "text": {
     "image": "Describe the following image ...",
@@ -100,6 +101,37 @@ The JSON must follow this structure:
   "color_cz": "string or null"
 }
 
+```
+
+### LLM API aliases
+
+This file contains aliases for the LLM API for user convenience. An example of this file can be found in [resources](https://github.com/LIBCAS/AnnoPage/tree/main/resources). The content of this file looks like this:
+
+```jsonc
+[
+    {
+        "aliases": ["openai", "chatgpt"],                                // aliases used in config.ini/image_captioning_prompt.json
+        "urls": {
+            "base": "https://api.openai.com",                            // base URL of the API service; probably not being used anywhere right now
+            "completions": "https://api.openai.com/v1/chat/completions"  // completions API URL used within processing engines
+        }
+    },
+    {
+        "aliases": ["openrouter"],
+        "urls": {
+            "base": "https://openrouter.ai/api",
+            "completions": "https://openrouter.ai/api/v1/chat/completions"
+        }
+    },
+    {
+        "aliases": ["cerit", "e-infra"],
+        "urls": {
+            "base": "https://llm.ai.e-infra.cz",
+            "completions": "https://llm.ai.e-infra.cz/v1/chat/completions"
+        }
+    },
+    // ...
+]
 ```
 
 ### Metadata

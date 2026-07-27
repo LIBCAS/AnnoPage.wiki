@@ -15,6 +15,7 @@ Once the environment and configuration are prepared, AnnoPage can be executed wi
 ```bash
 python user_scripts/parse_folder.py \
   --config=/path/to/config.ini \
+  --llm-api-aliases-path=/path/to/llm_api_aliases.json \
   --input-image-path=/path/to/dir/with/input/images \
   --input-alto-path=/path/to/dir/with/input/alto_xmls \
   --input-metadata-path=/path/to/metadata.json \
